@@ -34,11 +34,11 @@ async function loadDetail() {
     }
     let date = "정보 없음";
     if(data.date !== null) {
-      date = data.release_date + "";
+      date = "개봉일: " + data.release_date;
     }
     let rating = "정보 없음"
     if (data.vote_average !== null) {
-      rating = data.vote_average.toFixed(1) + " 점";
+      rating = "평점: " + data.vote_average.toFixed(1);
     }
     detail.innerHTML = `
       ${poster}
