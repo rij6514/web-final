@@ -7,10 +7,31 @@
   border: 1px dashed var(--line);
   border-radius: 10px;
   background: var(--surface);
-}
-
-.board {
-  background-color: red;
   display: flex;
   justify-content: space-between;
+  padding: 20px;
+}
+
+.arrive-board {
+  width: 45%;
+}
+
+.depart-board {
+  width: 45%;
+}
+
+.card {
+  display: grid;
+  background-color: aliceblue;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 5 30px 5 50px;
+  padding : 10px;
+}
+.card:nth-child(odd) {
+  background-color: #fff;
+}
+
+.card> :nth-child(even) {
+  text-align: right;
 }

@@ -4,6 +4,8 @@
    생성형 AI 사용 기록: 없음 / 있으면 내 사이트 README.md의 생성형 AI 사용 내역에 */
 
 // app.js : 키가 필요한 API를 불러와 결과 칸에 넣기(4단계). 주석을 따라 여러분이 채웁니다
+// let planes = [];
+
 async function loadPlusOne() {
   const result = document.getElementById("result");
   const key = getKey("DATA_GO_KR_KEY");   // 내 폴더 keys.js의 키(내 API의 키 이름으로 바꿈. 대문자와 밑줄, _KEY로 끝냄)
@@ -21,12 +23,30 @@ async function loadPlusOne() {
     // 3. 응답 경로 찾기: console.log(data)로 펼쳐 보며 화면에 쓸 값의 경로를 찾습니다(예: data.response.body.items.item).
     // 4. 화면에 넣기: setState(result, "done", "") 뒤 값을 result에 넣습니다(HTML로 넣을 때는 escapeHTML).
     //    0건이면 setState(result, "empty", "찾은 결과가 없습니다.")
-    const url = "http://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerArrivalsDeOdp?serviceKey=" + key + "&type=json";
-    const data = await fetchJSON(url);
-    console.log(data);
+    const arriveUrl = "http://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerArrivalsDeOdp?serviceKey=" + key + "&searchday=20261203&numOfRows=30&type=json";
+    // const data = await fetchJSON(arriveUrl);
+
+    // console.log(data);
     setState(result, "empty", "아직 만들지 않았습니다(app.js의 4단계 주석을 따라 채웁니다).");   // 다 만들면 이 줄을 지움
   } catch (err) {
     setState(result, "error", "불러오지 못했습니다(" + err.message + ")");
   }
 }
 loadPlusOne();
+
+function renderCards(list) {
+  const arriveBoard = document.querySelector(".arrive-board");
+  arriveBoard.innerHTML = `<h2>도착</h2>`;
+  for (const m of list) {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+    <div>${m.flightId}</div>
+    <div>${m.estimatedDateTime}</div>
+    <div>${m.airline}</div>
+    <div>${m.airport}`
+    arriveBoard.appendChild(card);
+  }
+}
+
+renderCards(planes);
