@@ -8,3 +8,9 @@
   border-radius: 10px;
   background: var(--surface);
 }
+
+.board {
+  background-color: red;
+  display: flex;
+  justify-content: space-between;
+}
