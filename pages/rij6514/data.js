@@ -1,4 +1,4 @@
-const planes = [
+const arrivePlanesList = [
     {
         "response": {
             "header": {
@@ -525,3 +525,194 @@ const planes = [
         }
     }
 ]
+
+const departPlanesList = [
+    {
+        "response": {
+            "header": {
+                "resultCode": "00",
+                "resultMsg": "NORMAL SERVICE."
+            },
+            "body": {
+                "numOfRows": 10,
+                "pageNo": 1,
+                "totalCount": 1156,
+                "items": [
+                    {
+                        "airline": "베트남항공",
+                        "flightId": "VN433Y",
+                        "scheduleDateTime": "202612080005",
+                        "estimatedDateTime": "202612080006",
+                        "airport": "다낭",
+                        "chkinrange": "B29-B32",
+                        "gatenumber": "113",
+                        "codeshare": "Master",
+                        "masterflightid": "",
+                        "remark": "출발",
+                        "airportCode": "DAD",
+                        "terminalid": "P02",
+                        "typeOfFlight": "I",
+                        "fid": "2026120100000008008746",
+                        "fstandposition": "113"
+                    },
+                    {
+                        "airline": "썬푸꾸옥항공",
+                        "flightId": "9G401",
+                        "scheduleDateTime": "202612080010",
+                        "estimatedDateTime": "202612080022",
+                        "airport": "호찌민",
+                        "chkinrange": "E01-E12",
+                        "gatenumber": "112",
+                        "codeshare": "Master",
+                        "masterflightid": "",
+                        "remark": "출발",
+                        "airportCode": "SGN",
+                        "terminalid": "P02",
+                        "typeOfFlight": "I",
+                        "fid": "2026120200000008011168",
+                        "fstandposition": "112"
+                    },
+                    {
+                        "airline": "에티오피아항공",
+                        "flightId": "ET673",
+                        "scheduleDateTime": "202612080010",
+                        "estimatedDateTime": "202612080021",
+                        "airport": "아디스아바바/볼레",
+                        "chkinrange": "D26-D34",
+                        "gatenumber": "122",
+                        "codeshare": "Master",
+                        "masterflightid": "",
+                        "remark": "출발",
+                        "airportCode": "ADD",
+                        "terminalid": "P02",
+                        "typeOfFlight": "I",
+                        "fid": "2026120200000008011767",
+                        "fstandposition": "122"
+                    },
+                    {
+                        "airline": "전일본공수",
+                        "flightId": "NH5341",
+                        "scheduleDateTime": "202612080010",
+                        "estimatedDateTime": "202612080021",
+                        "airport": "아디스아바바/볼레",
+                        "chkinrange": "D26-D34",
+                        "gatenumber": "122",
+                        "codeshare": "Slave",
+                        "masterflightid": "ET673",
+                        "remark": "출발",
+                        "airportCode": "ADD",
+                        "terminalid": "P02",
+                        "typeOfFlight": "I",
+                        "fid": "2026120200000008012714",
+                        "fstandposition": "122"
+                    },
+                    {
+                        "airline": "르완다에어",
+                        "flightId": "WB1217",
+                        "scheduleDateTime": "202612080010",
+                        "estimatedDateTime": "202612080021",
+                        "airport": "아디스아바바/볼레",
+                        "chkinrange": "D26-D34",
+                        "gatenumber": "122",
+                        "codeshare": "Slave",
+                        "masterflightid": "ET673",
+                        "remark": "출발",
+                        "airportCode": "ADD",
+                        "terminalid": "P02",
+                        "typeOfFlight": "I",
+                        "fid": "2026120200000008012715",
+                        "fstandposition": "122"
+                    },
+                    {
+                        "airline": "TAP포르투갈 항공",
+                        "flightId": "TP8999",
+                        "scheduleDateTime": "202612080010",
+                        "estimatedDateTime": "202612080021",
+                        "airport": "아디스아바바/볼레",
+                        "chkinrange": "D26-D34",
+                        "gatenumber": "122",
+                        "codeshare": "Slave",
+                        "masterflightid": "ET673",
+                        "remark": "출발",
+                        "airportCode": "ADD",
+                        "terminalid": "P02",
+                        "typeOfFlight": "I",
+                        "fid": "2026120200000008012716",
+                        "fstandposition": "122"
+                    },
+                    {
+                        "airline": "아시아나항공",
+                        "flightId": "OZ9760",
+                        "scheduleDateTime": "202612080010",
+                        "estimatedDateTime": "202612080021",
+                        "airport": "아디스아바바/볼레",
+                        "chkinrange": "D26-D34",
+                        "gatenumber": "122",
+                        "codeshare": "Slave",
+                        "masterflightid": "ET673",
+                        "remark": "출발",
+                        "airportCode": "ADD",
+                        "terminalid": "P02",
+                        "typeOfFlight": "I",
+                        "fid": "2026120200000008012984",
+                        "fstandposition": "122"
+                    },
+                    {
+                        "airline": "썬푸꾸옥항공",
+                        "flightId": "9G411",
+                        "scheduleDateTime": "202612080015",
+                        "estimatedDateTime": "202612080015",
+                        "airport": "하노이",
+                        "chkinrange": "E01-E12",
+                        "gatenumber": "114",
+                        "codeshare": "Master",
+                        "masterflightid": "",
+                        "remark": "출발",
+                        "airportCode": "HAN",
+                        "terminalid": "P02",
+                        "typeOfFlight": "I",
+                        "fid": "2026120200000008011169",
+                        "fstandposition": "114"
+                    },
+                    {
+                        "airline": "카타르항공",
+                        "flightId": "QR859",
+                        "scheduleDateTime": "202612080020",
+                        "estimatedDateTime": "202612080012",
+                        "airport": "도하",
+                        "chkinrange": "H04-H16",
+                        "gatenumber": "31",
+                        "codeshare": "Master",
+                        "masterflightid": "",
+                        "remark": "출발",
+                        "airportCode": "DOH",
+                        "terminalid": "P01",
+                        "typeOfFlight": "I",
+                        "fid": "2026120200000008011825",
+                        "fstandposition": "31"
+                    },
+                    {
+                        "airline": "로얄 에어 모로코",
+                        "flightId": "AT5713",
+                        "scheduleDateTime": "202612080020",
+                        "estimatedDateTime": "202612080012",
+                        "airport": "도하",
+                        "chkinrange": "H04-H16",
+                        "gatenumber": "31",
+                        "codeshare": "Slave",
+                        "masterflightid": "QR859",
+                        "remark": "출발",
+                        "airportCode": "DOH",
+                        "terminalid": "P01",
+                        "typeOfFlight": "I",
+                        "fid": "2026120200000008012473",
+                        "fstandposition": "31"
+                    }
+                ]
+            }
+        }
+    }
+]
+
+const planes = arrivePlanesList[0].response.body.items;
+const departplanes1 = departPlanesList[0].response.body.items;

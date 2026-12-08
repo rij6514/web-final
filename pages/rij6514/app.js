@@ -4,7 +4,21 @@
    생성형 AI 사용 기록: 없음 / 있으면 내 사이트 README.md의 생성형 AI 사용 내역에 */
 
 // app.js : 키가 필요한 API를 불러와 결과 칸에 넣기(4단계). 주석을 따라 여러분이 채웁니다
-// let planes = [];
+let arrivePlanes = [];
+let departPlanes = [];
+
+arrivePlanes = planes;
+departPlanes = departplanes1;
+
+const date = new Date();
+    const year = date.getFullYear();
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const day = date.getDate().toString().padStart(2, '0');
+    const today = "" + year + month + day;
+
+    const hour = date.getHours().toString().padStart(2, '0');
+    const minute = date.getMinutes().toString().padStart(2, '0');
+    const time = hour + minute;
 
 async function loadPlusOne() {
   const result = document.getElementById("result");
@@ -23,30 +37,89 @@ async function loadPlusOne() {
     // 3. 응답 경로 찾기: console.log(data)로 펼쳐 보며 화면에 쓸 값의 경로를 찾습니다(예: data.response.body.items.item).
     // 4. 화면에 넣기: setState(result, "done", "") 뒤 값을 result에 넣습니다(HTML로 넣을 때는 escapeHTML).
     //    0건이면 setState(result, "empty", "찾은 결과가 없습니다.")
-    const arriveUrl = "http://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerArrivalsDeOdp?serviceKey=" + key + "&searchday=20261203&numOfRows=30&type=json";
-    // const data = await fetchJSON(arriveUrl);
+    
 
-    // console.log(data);
-    setState(result, "empty", "아직 만들지 않았습니다(app.js의 4단계 주석을 따라 채웁니다).");   // 다 만들면 이 줄을 지움
+    const arriveUrl = "http://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerArrivalsDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&numOfRows=10&type=json";
+    const departUrl = "http://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerDeparturesDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&numOfRows=10&type=json";
+    const arriveData = await fetchJSON(arriveUrl);
+    const departData = await fetchJSON(departUrl);
+
+    arrivePlanes = arriveData.response.body.items;
+    departPlanes = departData.response.body.items;
+
+    // console.log(arrivePlanes);
+    // console.log(departData);
+
+    renderCards(arrivePlanes, departPlanes);
+
+    if(arrivePlanes.length === 0 && departPlanes.length === 0) {
+      setState(result, "empty", "검색 결과가 없습니다.");
+    }
+    
   } catch (err) {
     setState(result, "error", "불러오지 못했습니다(" + err.message + ")");
   }
 }
 loadPlusOne();
 
-function renderCards(list) {
-  const arriveBoard = document.querySelector(".arrive-board");
-  arriveBoard.innerHTML = `<h2>도착</h2>`;
-  for (const m of list) {
+function renderCards(arriveList, departList) {
+  const arriveBoard = document.querySelector(".arrive-body");
+  arriveBoard.innerHTML = "";
+  for (const m of arriveList) {
     const card = document.createElement("article");
     card.className = "card";
+
     card.innerHTML = `
-    <div>${m.flightId}</div>
-    <div>${m.estimatedDateTime}</div>
-    <div>${m.airline}</div>
-    <div>${m.airport}`
+    <div class="flight-id">${m.flightId}</div>
+    <div class="flight-date">${m.estimatedDateTime.toString().slice(8, 10)}:${m.estimatedDateTime.toString().slice(10, 12)}</div>
+    <div class="flight-airline">${m.airline}</div>
+    <div class="flight-airport">${m.airport} (${m.airportCode})`
     arriveBoard.appendChild(card);
+  }
+
+  const departBoard = document.querySelector(".depart-body");
+  departBoard.innerHTML = "";
+  for (const m of departList) {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    card.innerHTML = `
+    <div class="flight-id">${m.flightId} </div>
+    <div class="flight-date">${m.estimatedDateTime.toString().slice(8, 10)}:${m.estimatedDateTime.toString().slice(10, 12)}</div>
+    <div class="flight-airline">${m.airline}</div>
+    <div class="flight-airport">${m.airport} (${m.airportCode})`
+    departBoard.appendChild(card);
   }
 }
 
-renderCards(planes);
+async function loadSearch(keyword) {
+  const key = getKey("DATA_GO_KR_KEY");   // 내 폴더 keys.js의 키(내 API의 키 이름으로 바꿈. 대문자와 밑줄, _KEY로 끝냄)
+  if (key === "") {
+    setState(result, "error", "이 폴더의 keys.js에 DATA_GO_KR_KEY가 없습니다");
+    return;
+  }
+  const result = document.getElementById("result");
+  setState(result, "loading", "검색 결과를 불러오는 중입니다.");
+  try {
+    const arriveUrl = "http://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerArrivalsDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&airport_code=" + keyword + "&numOfRows=10&type=json";
+    const departUrl = "http://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerDeparturesDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&airport_code=" + keyword + "&numOfRows=10&type=json";
+    const arriveData = await fetchJSON(arriveUrl);
+    const departData = await fetchJSON(departUrl);
+    arrivePlanes = arriveData.response.body.items;
+    departPlanes = departData.response.body.items;
+    setState(result, "done", "");
+    renderCards(arrivePlanes, departPlanes);
+  } catch (err) {
+    setState(result, "error", "검색 결과를 불러오지 못했습니다(" + err.message + ")");
+  }
+}
+
+document.getElementById("q").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const keyword = e.target.value.trim();
+  if (keyword === "") {
+    loadPlusOne()
+  } else {
+    loadSearch(keyword);
+  }
+});

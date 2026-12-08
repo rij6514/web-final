@@ -13,25 +13,99 @@
 }
 
 .arrive-board {
-  width: 45%;
+  width: 47%;
 }
 
 .depart-board {
-  width: 45%;
+  width: 47%;
 }
 
 .card {
   display: grid;
-  background-color: aliceblue;
+  background-color: #f8fafc;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin: 5 30px 5 50px;
+  border: 1px solid #edf1f5;
+  margin: 10px 5px 10px 5px;
   padding : 10px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
 }
-.card:nth-child(odd) {
-  background-color: #fff;
+
+.card:hover {
+  background-color: aliceblue;
+  border-color: #2563eb;
+  transform: translateY(-2px);
 }
 
 .card> :nth-child(even) {
   text-align: right;
+}
+
+.flight-id {
+  font-size: 15px;
+  font-weight: 700;
+  color: #24364b;
+  align-content: center;
+}
+
+.flight-date {
+  font-size: 17px;
+  font-weight: 700;
+  color: #2563eb;
+  font-variant-numeric: tabular-nums;
+}
+
+.flight-airline {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.flight-airport {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.flight-airline::after {
+  content: " 항공사";
+  font-size: 10px;
+  color: #8493a8;
+  font-weight: 400;
+  margin-left: 3px
+}
+
+.arrive-board .flight-date::before {
+  content: "도착 예정 시간 ";
+  font-size: 12px;
+  font-weight: 500;
+  color: #737e8d;
+  margin-right: 3px;
+}
+
+.arrive-board .flight-airport::before {
+  content: "From. ";
+  font-size: 12px;
+  margin-right: 3px;
+}
+
+.depart-board .flight-date::before {
+  content: "출발 예정 시간 ";
+  font-size: 12px;
+  font-weight: 500;
+  color: #737e8d;
+  margin-right: 3px;
+}
+
+.depart-board .flight-airport::before {
+  content: "To. ";
+  font-size: 12px;
+  margin-right: 3px;
+}
+
+.board-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  align-items: center;
 }

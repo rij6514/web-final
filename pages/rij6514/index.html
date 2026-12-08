@@ -7,6 +7,8 @@
   <title>인천 공항 항공편</title>
   <link rel="stylesheet" href="../../common.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=flight_takeoff,flight_land" />
 </head>
 
 <body>
@@ -16,34 +18,34 @@
   <main>
 
     <h1>인천 공항 항공편</h1>
+    <p>
+      현재 시간부터 인천공항에 도착 혹은 출발하는 10개의 항공편의 정보를 확인할 수 있습니다.
+    </p>
 
     <!-- 입력이 필요하면 여기에 둡니다(예: <input id="q" type="search">). 이벤트는 app.js에서 addEventListener로 -->
     <div class="toolbar">
-      <input id="q" type="search" placeholder="출발지 / 도착지 검색">
+      <input id="q" type="search" placeholder="출발지 / 도착지 공항코드 검색">
     </div>
     <!-- 결과 칸: app.js가 API 결과를 넣습니다(상태 문구는 setState가 이 바로 위에 넣음) -->
     <section id="result" class="result">
 
       <section class="arrive-board">
-        <h2>도착</h2>
-        <article class="card">
-          <div>항공편이름</div>
-          <div>12:00</div>
-          <div>대한항공</div>
-          <div>From. Tokyo</div>
-        </article>
+        <section-header class="board-head">
+          <h2>도착</h2>
+          <span class="material-symbols-outlined">flight_land</span>
+        </section-header>
+        <section-body class="arrive-body"></section-body>
       </section>
-      <section class="depart-board">
-        <h2>출발</h2>
-        <article class="card">
-          <div>항공편이름</div>
-          <div>12:00</div>
-          <div>대한항공</div>
-          <div>To. Okinawa</div>
-        </article>
-      </section>
-    </section>
 
+      <section class="depart-board">
+        <section-header class="board-head">
+          <h2>출발</h2>
+          <span class="material-symbols-outlined">flight_takeoff</span>
+        </section-header>
+        <section-body class="depart-body"></section-body>
+      </section>
+
+    </section>
   </main>
 
   <!-- 공용 푸터: common.js가 TMDB 고지를 채우고, 아래 출처 한 줄은 그대로 남습니다 -->
