@@ -11,14 +11,14 @@ arrivePlanes = planes;
 departPlanes = departplanes1;
 
 const date = new Date();
-    const year = date.getFullYear();
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    const day = date.getDate().toString().padStart(2, '0');
-    const today = "" + year + month + day;
+const year = date.getFullYear();
+const month = (date.getMonth() + 1).toString().padStart(2, '0');
+const day = date.getDate().toString().padStart(2, '0');
+const today = "" + year + month + day;
 
-    const hour = date.getHours().toString().padStart(2, '0');
-    const minute = date.getMinutes().toString().padStart(2, '0');
-    const time = hour + minute;
+const hour = date.getHours().toString().padStart(2, '0');
+const minute = date.getMinutes().toString().padStart(2, '0');
+const time = hour + minute;
 
 async function loadPlusOne() {
   const result = document.getElementById("result");
@@ -37,7 +37,6 @@ async function loadPlusOne() {
     // 3. 응답 경로 찾기: console.log(data)로 펼쳐 보며 화면에 쓸 값의 경로를 찾습니다(예: data.response.body.items.item).
     // 4. 화면에 넣기: setState(result, "done", "") 뒤 값을 result에 넣습니다(HTML로 넣을 때는 escapeHTML).
     //    0건이면 setState(result, "empty", "찾은 결과가 없습니다.")
-    
 
     const arriveUrl = "https://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerArrivalsDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&numOfRows=10&type=json";
     const departUrl = "https://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerDeparturesDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&numOfRows=10&type=json";
@@ -51,11 +50,10 @@ async function loadPlusOne() {
     // console.log(departData);
 
     renderCards(arrivePlanes, departPlanes);
-
-    if(arrivePlanes.length === 0 && departPlanes.length === 0) {
+    setState(result,"done", "");
+    if (arrivePlanes.length === 0 && departPlanes.length === 0) {
       setState(result, "empty", "검색 결과가 없습니다.");
     }
-    
   } catch (err) {
     setState(result, "error", "불러오지 못했습니다(" + err.message + ")");
   }
