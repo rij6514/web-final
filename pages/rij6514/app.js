@@ -39,8 +39,8 @@ async function loadPlusOne() {
     //    0건이면 setState(result, "empty", "찾은 결과가 없습니다.")
     
 
-    const arriveUrl = "http://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerArrivalsDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&numOfRows=10&type=json";
-    const departUrl = "http://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerDeparturesDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&numOfRows=10&type=json";
+    const arriveUrl = "https://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerArrivalsDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&numOfRows=10&type=json";
+    const departUrl = "https://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerDeparturesDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&numOfRows=10&type=json";
     const arriveData = await fetchJSON(arriveUrl);
     const departData = await fetchJSON(departUrl);
 
@@ -101,8 +101,8 @@ async function loadSearch(keyword) {
   const result = document.getElementById("result");
   setState(result, "loading", "검색 결과를 불러오는 중입니다.");
   try {
-    const arriveUrl = "http://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerArrivalsDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&airport_code=" + keyword + "&numOfRows=10&type=json";
-    const departUrl = "http://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerDeparturesDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&airport_code=" + keyword + "&numOfRows=10&type=json";
+    const arriveUrl = "https://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerArrivalsDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&airport_code=" + keyword + "&numOfRows=10&type=json";
+    const departUrl = "https://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp/getPassengerDeparturesDeOdp?serviceKey=" + key + "&searchday=" + today + "&from_time=" + time + "&airport_code=" + keyword + "&numOfRows=10&type=json";
     const arriveData = await fetchJSON(arriveUrl);
     const departData = await fetchJSON(departUrl);
     arrivePlanes = arriveData.response.body.items;
